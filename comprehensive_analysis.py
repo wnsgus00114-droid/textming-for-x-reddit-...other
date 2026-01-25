@@ -64,7 +64,7 @@ class ComprehensiveAnalyzer:
                 index=pd.DatetimeIndex(self.daily_data['date'], freq='D')
             )
             
-            print("📊 데이터 로드 완료!")
+            print(" 데이터 로드 완료!")
             print(f"   • 원본 데이터: {len(self.raw_data):,}개")
             print(f"   • 일별 집계: {len(self.daily_data):,}일")
             print(f"   • 기간: {self.daily_data['date'].min().date()} ~ {self.daily_data['date'].max().date()}")
@@ -80,13 +80,13 @@ class ComprehensiveAnalyzer:
         print("="*60)
         
         # 전체 통계
-        print(f"\n📊 전체 통계:")
+        print(f"\n 전체 통계:")
         print(f"   • 총 게시글 수: {len(self.raw_data):,}개")
         print(f"   • 분석 기간: {self.daily_data['date'].min().date()} ~ {self.daily_data['date'].max().date()}")
         print(f"   • 총 일수: {len(self.daily_data):,}일")
         
         # 감성 점수 통계
-        print(f"\n😊 감성 점수 통계:")
+        print(f"\n 감성 점수 통계:")
         print(f"   • 평균: {self.daily_data['mean_score'].mean():.4f}")
         print(f"   • 중앙값: {self.daily_data['mean_score'].median():.4f}")
         print(f"   • 표준편차: {self.daily_data['mean_score'].std():.4f}")
@@ -94,7 +94,7 @@ class ComprehensiveAnalyzer:
         print(f"   • 최댓값: {self.daily_data['mean_score'].max():.4f}")
         
         # 긍정 비율 통계
-        print(f"\n📈 긍정 비율 통계:")
+        print(f"\n 긍정 비율 통계:")
         print(f"   • 평균 긍정률: {self.daily_data['positive_rate'].mean()*100:.1f}%")
         print(f"   • 중앙값: {self.daily_data['positive_rate'].median()*100:.1f}%")
         print(f"   • 최저 긍정률: {self.daily_data['positive_rate'].min()*100:.1f}%")
@@ -108,7 +108,7 @@ class ComprehensiveAnalyzer:
             'n': 'sum'
         }).round(4)
         
-        print(f"\n📅 연도별 통계:")
+        print(f"\n 연도별 통계:")
         for year in sorted(self.daily_data['year'].unique()):
             year_data = self.daily_data[self.daily_data['year'] == year]
             print(f"   • {year}년:")
@@ -191,19 +191,19 @@ class ComprehensiveAnalyzer:
     def arima_analysis(self):
         """ARIMA 분석"""
         print("\n" + "="*60)
-        print("📊 ARIMA 시계열 분석")
+        print(" ARIMA 시계열 분석")
         print("="*60)
         
         # 정상성 검정
-        print("\n🔍 정상성 검정:")
+        print("\n 정상성 검정:")
         adf_result = adfuller(self.time_series)
         print(f"   • ADF 검정 p-value: {adf_result[1]:.6f}")
         
         if adf_result[1] <= 0.05:
-            print("   ✅ 정상 시계열")
+            print("    정상 시계열")
             d = 0
         else:
-            print("   ❌ 비정상 시계열 - 차분 필요")
+            print("    비정상 시계열 - 차분 필요")
             d = 1
         
         # 최적 ARIMA 모델 찾기
@@ -355,7 +355,7 @@ class ComprehensiveAnalyzer:
     
     def arimax_analysis(self):
         """ARIMAX 분석 (외생변수 포함)"""
-        print("\n🔍 ARIMAX 분석 (외생변수 포함):")
+        print("\n ARIMAX 분석 (외생변수 포함):")
         
         try:
             # 외생변수 생성 (데이터 타입 명시적 지정)
@@ -391,14 +391,14 @@ class ComprehensiveAnalyzer:
             
             return True
         except Exception as e:
-            print(f"   ❌ ARIMAX 분석 실패: {e}")
-            print("   ℹ️  단순 ARIMA 모델로 계속 진행합니다.")
+            print(f"    ARIMAX 분석 실패: {e}")
+            print("     단순 ARIMA 모델로 계속 진행합니다.")
             return False
     
     def ml_analysis(self):
         """머신러닝 기반 시계열 분석 (LSTM 포함)"""
         print("\n" + "="*60)
-        print("🤖 머신러닝 시계열 분석")
+        print(" 머신러닝 시계열 분석")
         print("="*60)
         
         # 데이터 준비
@@ -426,7 +426,7 @@ class ComprehensiveAnalyzer:
         print(f"   • 시퀀스 길이: {seq_length}일")
         
         # LSTM 모델 구축
-        print(f"\n🏋️ LSTM 모델 훈련 중...")
+        print(f"\n LSTM 모델 훈련 중...")
         tf.random.set_seed(42)
         
         lstm_model = Sequential([
@@ -468,7 +468,7 @@ class ComprehensiveAnalyzer:
         print(f"   • LSTM 테스트 MAE: {test_mae_lstm:.4f}")
         
         # Quantile 회귀 모델들
-        print(f"\n🏋️ Quantile 회귀 모델 훈련 중...")
+        print(f"\n Quantile 회귀 모델 훈련 중...")
         X_train_flat = X_train.reshape(X_train.shape[0], -1)
         X_test_flat = X_test.reshape(X_test.shape[0], -1)
         
@@ -481,13 +481,13 @@ class ComprehensiveAnalyzer:
         print(f"   • Quantile 회귀 (10%, 50%, 90%) 완료")
         
         # ETS 모델
-        print(f"\n🏋️ ETS 모델 훈련 중...")
+        print(f"\n ETS 모델 훈련 중...")
         try:
             ets_model = ETSModel(self.time_series, trend='add', seasonal=None)
             self.ets_model = ets_model.fit()
             print(f"   • ETS 모델 AIC: {self.ets_model.aic:.4f}")
         except:
-            print(f"   ❌ ETS 모델 훈련 실패")
+            print(f"    ETS 모델 훈련 실패")
         
         # 미래 예측
         last_date = self.time_series.index[-1]
@@ -523,7 +523,7 @@ class ComprehensiveAnalyzer:
         future_dates = pd.date_range(start=last_date + timedelta(days=1), periods=future_steps)
         self.ml_forecast = pd.DataFrame({"date": future_dates, "forecast": future_predictions})
         
-        print(f"\n📈 LSTM 예측 결과 (2026-2031년):")
+        print(f"\n LSTM 예측 결과 (2026-2031년):")
         print(f"   • 총 예측 일수: {future_steps}일")
         print(f"   • 평균 예측값: {future_predictions.mean():.4f}")
         print(f"   • 예측 범위: {future_predictions.min():.4f} ~ {future_predictions.max():.4f}")
@@ -612,7 +612,7 @@ class ComprehensiveAnalyzer:
                             elif q == 0.9:
                                 axes[0, 1].plot(q_dates, q_pred, '--', alpha=0.7, color='green', label='90% Quantile')
                         except Exception as e:
-                            print(f"   ⚠️ Quantile {q} 예측 실패: {e}")
+                            print(f"    Quantile {q} 예측 실패: {e}")
                             continue
                     
                     axes[0, 1].plot(recent_data['date'], recent_data['mean_score'], 
@@ -637,7 +637,7 @@ class ComprehensiveAnalyzer:
                 axes[0, 1].legend()
                 axes[0, 1].grid(True, alpha=0.3)
         except Exception as e:
-            print(f"   ⚠️ Quantile 시각화 오류: {e}")
+            print(f"    Quantile 시각화 오류: {e}")
             # 기본 플롯으로 대체
             axes[0, 1].plot(self.daily_data['date'], self.daily_data['mean_score'], 
                            'o-', alpha=0.7, markersize=2, color='black', label='실제 데이터')
@@ -839,18 +839,18 @@ class ComprehensiveAnalyzer:
     def generate_final_report(self):
         """최종 종합 보고서"""
         print("\n" + "="*80)
-        print("🎯 다양한 성 정체성 감성분석 (한국 커뮤니티) 종합 보고서")
+        print(" 다양한 성 정체성 감성분석 (한국 커뮤니티) 종합 보고서")
         print("="*80)
         
         # 데이터 개요
-        print(f"\n📊 데이터 개요:")
+        print(f"\n 데이터 개요:")
         print(f"   • 분석 기간: {self.daily_data['date'].min().date()} ~ {self.daily_data['date'].max().date()}")
         print(f"   • 총 일수: {len(self.daily_data):,}일")
         print(f"   • 총 게시글: {len(self.raw_data):,}개")
         print(f"   • 평균 일일 게시글: {self.daily_data['n'].mean():.1f}개")
         
         # 감성 분석 결과
-        print(f"\n😊 감성 분석 결과:")
+        print(f"\n 감성 분석 결과:")
         print(f"   • 전체 평균 감성 점수: {self.daily_data['mean_score'].mean():.4f}")
         print(f"   • 전체 평균 긍정률: {self.daily_data['positive_rate'].mean()*100:.1f}%")
         print(f"   • 감성 점수 표준편차: {self.daily_data['mean_score'].std():.4f}")
@@ -862,14 +862,14 @@ class ComprehensiveAnalyzer:
         trend_change = ((second_half['mean_score'].mean() - first_half['mean_score'].mean()) / 
                        first_half['mean_score'].mean()) * 100
         
-        print(f"\n📈 트렌드 분석:")
+        print(f"\n 트렌드 분석:")
         print(f"   • 전반기 평균: {first_half['mean_score'].mean():.4f}")
         print(f"   • 후반기 평균: {second_half['mean_score'].mean():.4f}")
         print(f"   • 변화율: {trend_change:+.2f}%")
         
         # 모델 성능 비교
         if hasattr(self, 'arima_forecast') and hasattr(self, 'ml_forecast'):
-            print(f"\n🤖 모델 성능 비교:")
+            print(f"\n 모델 성능 비교:")
             print(f"   • ARIMA 예측 평균: {self.arima_forecast['forecast'].mean():.4f}")
             print(f"   • ML 예측 평균: {self.ml_forecast['forecast'].mean():.4f}")
             
@@ -884,7 +884,7 @@ class ComprehensiveAnalyzer:
                 print("   • ML이 ARIMA보다 더 긍정적으로 예측")
         
         # 결론 및 시사점
-        print(f"\n🎯 결론 및 시사점:")
+        print(f"\n 결론 및 시사점:")
         if self.daily_data['mean_score'].mean() > 0.5:
             print("   • 전체적으로 긍정적인 인식 경향")
         else:
@@ -901,7 +901,7 @@ class ComprehensiveAnalyzer:
 
 def main():
     """메인 실행 함수"""
-    print("🚀 다양한 성 정체성 감성분석 (한국 커뮤니티) 종합 분석 프로그램")
+    print(" 다양한 성 정체성 감성분석 (한국 커뮤니티) 종합 분석 프로그램")
     print("="*60)
     
     # 분석 객체 생성
@@ -909,32 +909,32 @@ def main():
     
     if analyzer.daily_data is not None:
         # 1. 기본 분석
-        print("\n📊 기본 통계 분석 수행 중...")
+        print("\n 기본 통계 분석 수행 중...")
         analyzer.basic_analysis()
         
         # 2. 기본 시각화
-        print("\n📈 기본 시각화 생성 중...")
+        print("\n 기본 시각화 생성 중...")
         analyzer.create_basic_visualizations()
         
         # 3. 구조적 변화점 탐지
-        print("\n🔍 구조적 변화점 탐지 중...")
+        print("\n 구조적 변화점 탐지 중...")
         analyzer.detect_structural_break()
         
         # 4. ARIMA 분석
-        print("\n📊 ARIMA 분석 수행 중...")
+        print("\n ARIMA 분석 수행 중...")
         analyzer.arima_analysis()
         
         # 5. ARIMAX 분석
-        print("\n📊 ARIMAX 분석 수행 중...")
+        print("\n ARIMAX 분석 수행 중...")
         analyzer.arimax_analysis()
         
         # 6. LSTM 및 고급 ML 분석
-        print("\n🤖 LSTM 및 고급 ML 분석 수행 중...")
+        print("\n LSTM 및 고급 ML 분석 수행 중...")
         analyzer.ml_analysis()
         
         
         # 7. 모델 비교 시각화
-        print("\n📊 모델 비교 시각화 생성 중...")
+        print("\n 모델 비교 시각화 생성 중...")
         analyzer.create_comparison_visualization()
         
         # 8. 고급 장기 예측 시각화
@@ -944,21 +944,21 @@ def main():
         # 9. 최종 보고서
         analyzer.generate_final_report()
         
-        print("\n✅ 고급 종합 분석 완료!")
+        print("\n 고급 종합 분석 완료!")
         print("생성된 파일:")
-        print("  • comprehensive_basic_analysis.png")
-        print("  • comprehensive_model_comparison.png") 
-        print("  • long_term_forecast_analysis.png (고급 다중모델 예측)")
-        print("\n🚀 새로 추가된 고급 기능:")
-        print("  ✅ 블록 부트스트랩 신뢰구간")
-        print("  ✅ 분할 OLS 구조변화점 탐지")
-        print("  ✅ Quantile 회귀 (10%, 50%, 90%)")
-        print("  ✅ ETS 모델 대조군")
-        print("  ✅ ARIMAX 외생변수 분석")
-        print("  ✅ LSTM 딥러닝 시계열 예측")
+        print("   comprehensive_basic_analysis.png")
+        print("   comprehensive_model_comparison.png") 
+        print("   long_term_forecast_analysis.png (고급 다중모델 예측)")
+        print("\n 새로 추가된 고급 기능:")
+        print("   블록 부트스트랩 신뢰구간")
+        print("   분할 OLS 구조변화점 탐지")
+        print("   Quantile 회귀 (10%, 50%, 90%)")
+        print("   ETS 모델 대조군")
+        print("   ARIMAX 외생변수 분석")
+        print("   LSTM 딥러닝 시계열 예측")
         
     else:
-        print("❌ 데이터 로드에 실패했습니다.")
+        print(" 데이터 로드에 실패했습니다.")
 
 if __name__ == "__main__":
     main()
